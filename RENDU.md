@@ -143,3 +143,9 @@ v1 était encore dans Ollama, donc il n'y avait rien à télécharger. Avec 20 v
 La même question, avec v1 puis avec v2 (le nom du modèle est sous chaque réponse) :
 
 ![Bascule v1 puis v2](captures/24-bascule-v1-v2.png)
+
+**Quel modèle était en service après le dernier commit, et pourquoi ?**
+`mon-assistant:v2`, parce que le pipeline lit toujours `deploy/modele.env`, et ce fichier demande v2. Même après une bascule directe sur v1, un nouveau commit remettrait v2.
+
+**Pourquoi préfère-t-on la bascule par commit en production ?**
+Avec un commit, on sait qui a changé quoi et quand, les tests sont lancés, et on peut revenir en arrière. Une bascule directe ne laisse pas de trace, et le prochain commit l'efface.
